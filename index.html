@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عافيتي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #eefaf7;
+      --bg-grad: linear-gradient(135deg, #f5fcfa 0%, #e4f6f1 100%);
+      --surface: #ffffff;
+      --surface-soft: #f3fbf8;
+      --text: #14332d;
+      --muted: #5e7872;
+      --border: #d8ece6;
+      --primary: #06b06c;
+      --primary-dark: #048c55;
+      --cyan: #00a8e8;
+      --cyan-dark: #0086ba;
+      --pill-bg: #e7f8f1;
+      --shadow: 0 10px 30px rgba(15, 76, 62, 0.06);
+      --danger: #ef5b6c;
+      --warn: #f5b400;
+      --info: #1ea8f2;
+    }
+
+    body.dark {
+      --bg: #0c1917;
+      --bg-grad: linear-gradient(135deg, #0c1917 0%, #112421 100%);
+      --surface: #142825;
+      --surface-soft: #1a332f;
+      --text: #e9f6f3;
+      --muted: #9ab5ae;
+      --border: #25453f;
+      --pill-bg: #1b3b35;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #06b06c, #00a8e8);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 5px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--pill-bg);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    /* Layout */
+    main {
+      max-width: 1220px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .hero-card, .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card {
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--pill-bg);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .hero-card h2 { margin: 0; font-size: 22px; }
+    .hero-card p { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card { padding: 24px; }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .card-head h3 { margin: 0; font-size: 18px; }
+
+    .pill {
+      background: var(--pill-bg);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 10px 16px;
+      transition: 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-cyan { background: var(--cyan); color: #fff; }
+    .btn-cyan:hover { background: var(--cyan-dark); }
+    .btn-ghost {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    input, select {
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus { border-color: var(--primary); }
+
+    /* Vitamins & Water */
+    .add-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr auto;
+      gap: 8px;
+      background: var(--surface-soft);
+      padding: 12px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 700px) {
+      .add-row { grid-template-columns: 1fr; }
+    }
+
+    .supp-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      transition: 0.2s;
+    }
+
+    .supp-item.done { opacity: 0.65; background: var(--surface-soft); }
+    .supp-item.done .supp-name { text-decoration: line-through; }
+
+    .supp-meta { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: var(--muted); }
+    .supp-dose { background: var(--surface-soft); padding: 2px 8px; border-radius: 8px; font-weight: 700; }
+
+    .water-goal {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-soft);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+    }
+
+    .stepper { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--cyan); }
+    .stepper button {
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-size: 18px; cursor: pointer;
+    }
+
+    .water-big { text-align: center; margin: 16px 0; }
+    .water-big strong { font-size: 46px; color: var(--cyan); }
+    .progress-bar {
+      height: 12px; border-radius: 999px; background: var(--surface-soft);
+      overflow: hidden; margin: 16px 0 22px;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #00a8e8, #06b06c);
+      transition: width 0.3s;
+    }
+
+    .water-actions { display: grid; grid-template-columns: 64px 1fr; gap: 10px; }
+
+    /* BMI */
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .field input { width: 100%; }
+
+    .bmi-score { text-align: center; padding: 8px 0 18px; }
+    .bmi-score .num { font-size: 56px; font-weight: 800; color: var(--primary); line-height: 1.1; }
+    .bmi-scale {
+      display: grid; grid-template-columns: 1.2fr 1.1fr 1fr 1fr;
+      height: 12px; border-radius: 999px; overflow: hidden; margin: 16px 0 8px;
+      position: relative;
+    }
+    .bmi-scale span:nth-child(1) { background: var(--info); }
+    .bmi-scale span:nth-child(2) { background: var(--primary); }
+    .bmi-scale span:nth-child(3) { background: var(--warn); }
+    .bmi-scale span:nth-child(4) { background: var(--danger); }
+
+    .bmi-marker {
+      position: relative; height: 18px; margin-top: -22px;
+    }
+    .bmi-marker i {
+      position: absolute; top: 0; width: 6px; height: 18px;
+      background: var(--text); border-radius: 4px; transform: translateX(-50%);
+      transition: right 0.3s;
+    }
+
+    .bmi-labels { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+    .bmi-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .stat-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
+    .stat-box small { color: var(--muted); display: block; }
+    .stat-box strong { font-size: 18px; }
+
+    .advice-box {
+      margin-top: 14px; padding: 14px 16px; border-radius: 16px;
+      background: var(--pill-bg); color: var(--text); font-size: 14px;
+    }
+
+    /* Calories */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 18px;
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      background: var(--surface-soft);
+      margin-top: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .upload-zone img, .upload-zone video {
+      max-width: 100%; max-height: 280px; border-radius: 14px;
+    }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    /* Smoking */
+    .savings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+    .saving-card {
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; text-align: center;
+    }
+    .saving-card strong { display: block; font-size: 26px; color: var(--primary); margin-top: 4px; }
+
+    .week-item {
+      display: flex; gap: 12px; align-items: flex-start;
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 12px;
+    }
+    .week-item.done { background: var(--surface-soft); opacity: 0.75; }
+    .week-badge {
+      background: var(--pill-bg); color: var(--primary);
+      font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="brand-logo">♥</div>
+        <div>
+          <h1>عافيتي</h1>
+          <small>رفيقك الهادئ لصحة يومية أفضل</small>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="الأقسام">
+        <button class="tab-btn active" data-page="vitamins">الفيتامينات والماء</button>
+        <button class="tab-btn" data-page="bmi">حاسبة BMI</button>
+        <button class="tab-btn" data-page="calories">حساب السعرات</button>
+        <button class="tab-btn" data-page="smoking">ترك التدخين</button>
+      </nav>
+
+      <button class="theme-btn" id="themeToggle">🌙 إضاءة ليلية</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Vitamins & Water -->
+    <section class="page active" id="page-vitamins">
+      <div class="hero-card">
+        <div class="hero-title">
+          <div class="hero-badge">✦</div>
+          <div>
+            <h2>تنظيم الفيتامينات والمياه</h2>
+            <p>حافظ على ترطيب جسمك والتزم بمكملاتك الغذائية اليومية بكل سهولة.</p>
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="resetDayBtn">↻ تصفير تقدم اليوم</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>💊 منظم الفيتامينات والمكملات</h3>
+            <span class="pill" id="suppCount">0 / 3 مكتمل</span>
+          </div>
+
+          <form class="add-row" id="suppForm">
+            <input type="text" id="suppName" placeholder="اسم الفيتامين (مثال: فيتامين د)" required />
+            <input type="text" id="suppDose" placeholder="الجرعة (مثال: 1000)" required />
+            <select id="suppTime">
+              <option value="الصباح">الصباح</option>
+              <option value="بعد الأكل">بعد الأكل</option>
+              <option value="قبل النوم">قبل النوم</option>
+            </select>
+            <button class="btn btn-primary" type="submit">+ إضافة</button>
+          </form>
+
+          <div id="suppList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>🥤 متتبع شرب الماء</h3>
+            <span class="pill" id="waterPct">0%</span>
+          </div>
+
+          <div class="water-goal">
+            <span>الهدف اليومي (أكواب):</span>
+            <div class="stepper">
+              <button id="goalMinus">−</button>
+              <span id="waterGoal">8</span>
+              <button id="goalPlus">+</button>
+            </div>
+          </div>
+
+          <div class="water-big">
+            <div><strong id="waterCount">0</strong> / <span id="waterGoalLabel">8</span> أكواب</div>
+            <small style="color:var(--muted)" id="waterLiters">حوالي 0.00 لتر من أصل 2.00 لتر</small>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="waterBar"></div>
+          </div>
+
+          <div class="water-actions">
+            <button class="btn btn-ghost" id="waterMinus">−</button>
+            <button class="btn btn-cyan" id="waterPlus">+ أضف كوب ماء</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BMI -->
+    <section class="page" id="page-bmi">
+      <div class="hero-card">
+        <div class="hero-title">
+          <div class="hero-badge">⚖</div>
+          <div>
+            <h2>حاسبة مؤشر كتلة الجسم (BMI)</h2>
+            <p>أدخل وزنك وطولك وعمرك لمعرفة مؤشر كتلة الجسم وتصنيفك الصحي بدقة مع نصيحة مخصصة لك.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="bmi-score">
+            <div style="color:var(--muted);font-size:14px">نتيجة مؤشر كتلة الجسم (BMI)</div>
+            <div class="num" id="bmiValue">24.2</div>
+            <span class="pill" id="bmiCategory">وزن مثالي</span>
+          </div>
+
+          <div class="bmi-scale">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <div class="bmi-marker"><i id="bmiMarker" style="right:45%"></i></div>
+          <div class="bmi-labels">
+            <span>نحافة (&lt; 18.5)</span>
+            <span>مثالي (18.5 - 24.9)</span>
+            <span>زيادة وزن (25 - 29.9)</span>
+            <span>سمنة (≥ 30)</span>
+          </div>
+
+          <div class="bmi-stats">
+            <div class="stat-box">
+              <small>نطاق الوزن المثالي لطولك:</small>
+              <strong id="idealRange">53.5 - 72.0 كجم</strong>
+            </div>
+            <div class="stat-box">
+              <small>الفئة العمرية:</small>
+              <strong id="ageGroup">بالغ (28 سنة)</strong>
+            </div>
+          </div>
+
+          <div class="advice-box" id="bmiAdvice">
+            <strong>💚 نصيحة صحية مخصصة لك:</strong>
+            <p style="margin:4px 0 0">رائع جداً! وزنك ضمن النطاق المثالي والصحي. حافظ على توازنك الغذائي ونشاطك البدني المعتاد.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3> بياناتك الجسدية</h3></div>
+          <form id="bmiForm">
+            <div class="field">
+              <label>الوزن (كجم)</label>
+              <input type="number" id="weightInput" value="70" min="20" max="300" step="0.1" required />
+            </div>
+            <div class="field">
+              <label>الطول (سم)</label>
+              <input type="number" id="heightInput" value="170" min="90" max="250" step="0.1" required />
+            </div>
+            <div class="field">
+              <label>العمر (سنة)</label>
+              <input type="number" id="ageInput" value="28" min="5" max="120" required />
+            </div>
+            <button class="btn btn-primary" style="width:100%" type="submit">🧮 احسب مؤشر كتلة الجسم</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Calories -->
+    <section class="page" id="page-calories">
+      <div class="hero-card">
+        <div class="hero-title">
+          <div class="hero-badge">🔥</div>
+          <div>
+            <h2>حساب السعرات</h2>
+            <p>اختر الأداة المناسبة: كاميرا السعرات لتصوير وجبتك مباشرة، أو قارئ الفودليبل لتحليل الملصق الغذائي للمنتجات.</p>
+          </div>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active" id="modeCamera">📷 كاميرا السعرات</button>
+          <button class="tab-btn" id="modeLabel">🏷 قارئ الفودليبل</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>⏱ تقدير السعرات والعناصر الغذائية للوجبة</h3>
+          </div>
+          <div id="calorieResult" style="text-align:center;color:var(--muted);padding:60px 16px">
+            <strong>بانتظار تحليل الوجبة</strong>
+            <p style="font-size:13px">بعد التقاط صورة الطعام، اضغط على زر التحليل لتظهر لك التفاصيل هنا.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 id="scanTitle">🍴 تصوير الوجبة مباشرة</h3>
+            <span class="pill">تحليل ذكي</span>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-cyan" id="openCamBtn">🎥 فتح الكاميرا</button>
+            <label class="btn btn-primary" style="text-align:center">
+              ↑ رفع صورة وجبة
+              <input type="file" id="mealFile" accept="image/*" hidden />
+            </label>
+          </div>
+
+          <div class="upload-zone" id="previewZone">
+            <div>
+              <div style="font-size:36px;opacity:0.4">🍴</div>
+              <strong>لم يتم اختيار صورة بعد</strong>
+              <div style="font-size:13px;color:var(--muted)">افتح الكاميرا لالتقاط وجبتك أو ارفع صورة جاهزة</div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="analyzeBtn" style="width:100%;margin-top:12px" disabled>
+            تحليل الصورة الآن
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Smoking -->
+    <section class="page" id="page-smoking">
+      <div class="hero-card">
+        <div class="hero-title">
+          <div class="hero-badge">🚭</div>
+          <div>
+            <h2>النيكوتين وخطة الإقلاع التدريجي</h2>
+            <p>احسب المبلغ الذي يمكنك توفيره وابدأ خطة عملية لمدة 4 أسابيع لترك التدخين تدريجياً.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h3>🗓 خطة 4 أسابيع لترك التدخين تدريجياً</h3>
+            <span class="pill" id="quitPct">0% مكتمل</span>
+          </div>
+          <div id="quitPlan"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>💰 حاسبة التوفير من ترك التدخين</h3></div>
+
+          <div class="field">
+            <label>عدد السجائر يومياً</label>
+            <input type="number" id="cigsPerDay" value="20" min="0" />
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="field">
+              <label>العملة</label>
+              <select id="currency">
+                <option value="د.أ">د.أ (دينار)</option>
+                <option value="ر.س">ر.س (ريال)</option>
+                <option value="$">$ (دولار)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>سعر العلبة</label>
+              <input type="number" id="packPrice" value="2.5" min="0" step="0.1" />
+            </div>
+          </div>
+
+          <div class="savings-grid">
+            <div class="saving-card">
+              <small style="color:var(--muted)">توفيرك الشهري</small>
+              <strong id="monthlySave">75 د.أ</strong>
+            </div>
+            <div class="saving-card">
+              <small style="color:var(--muted)">توفيرك السنوي</small>
+              <strong id="yearlySave">913 د.أ</strong>
+            </div>
+          </div>
+
+          <div class="advice-box">
+            <strong>💡 نصائح سريعة عند الشعور بالرغبة بالتدخين:</strong>
+            <ul style="margin:6px 0 0;padding-right:18px;line-height:1.8">
+              <li>اشرب كوب ماء بارد ببطء؛ هذا يهدئ الرغبة خلال دقائق.</li>
+              <li>تنفس بعمق (شهيق 4 ثوانٍ، حبس 4 ثوانٍ، زفير 4 ثوانٍ).</li>
+              <li>اشغل فمك بعلكة خالية من السكر أو حبة فاكهة.</li>
+              <li>تذكر أن رغبة النيكوتين الحادة تستمر 5 دقائق فقط ثم تزول.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Navigation & Theme
+    document.querySelectorAll('.tab-btn[data-page]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn[data-page]').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('page-' + btn.dataset.page).classList.add('active');
+      });
+    });
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      themeBtn.textContent = document.body.classList.contains('dark') ? '☀️ إضاءة نهارية' : '🌙 إضاءة ليلية';
+    });
+
+    // 1. Vitamins & Water
+    const defaultSupps = [
+      { id: 1, name: 'فيتامين د3', dose: '1000 IU', time: 'بعد الأكل', done: false },
+      { id: 2, name: 'أوميغا 3', dose: 'كبسولة واحدة', time: 'الصباح', done: false },
+      { id: 3, name: 'مغنيسيوم', dose: '250 mg', time: 'قبل النوم', done: false },
+    ];
+    let supps = JSON.parse(localStorage.getItem('afiyati_supps') || 'null') || defaultSupps;
+    let waterGoal = Number(localStorage.getItem('afiyati_wgoal') || 8);
+    let waterCount = Number(localStorage.getItem('afiyati_wcount') || 0);
+
+    function renderSupps() {
+      const list = document.getElementById('suppList');
+      list.innerHTML = '';
+      supps.forEach(s => {
+        const el = document.createElement('div');
+        el.className = 'supp-item' + (s.done ? ' done' : '');
+        el.innerHTML = `
+          <button class="btn btn-ghost" style="padding:6px 10px" onclick="deleteSupp(${s.id})">🗑</button>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div>
+              <div class="supp-name" style="font-weight:700">${s.name}</div>
+              <div class="supp-meta"><span class="supp-dose">${s.dose}</span><span>${s.time}</span></div>
+            </div>
+            <input type="checkbox" ${s.done ? 'checked' : ''} onchange="toggleSupp(${s.id})" style="width:20px;height:20px" />
+          </div>
+        `;
+        list.appendChild(el);
+      });
+      const doneCount = supps.filter(s => s.done).length;
+      document.getElementById('suppCount').textContent = `${doneCount} / ${supps.length} مكتمل`;
+      localStorage.setItem('afiyati_supps', JSON.stringify(supps));
+    }
+
+    window.toggleSupp = id => {
+      supps = supps.map(s => s.id === id ? { ...s, done: !s.done } : s);
+      renderSupps();
+    };
+    window.deleteSupp = id => {
+      supps = supps.filter(s => s.id !== id);
+      renderSupps();
+    };
+
+    document.getElementById('suppForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('suppName').value.trim();
+      const dose = document.getElementById('suppDose').value.trim();
+      const time = document.getElementById('suppTime').value;
+      if (!name || !dose) return;
+      supps.push({ id: Date.now(), name, dose, time, done: false });
+      e.target.reset();
+      renderSupps();
+    });
+
+    function renderWater() {
+      const pct = Math.min(100, Math.round((waterCount / waterGoal) * 100));
+      const liters = (waterCount * 0.25).toFixed(2);
+      const goalLiters = (waterGoal * 0.25).toFixed(2);
+      document.getElementById('waterGoal').textContent = waterGoal;
+      document.getElementById('waterGoalLabel').textContent = waterGoal;
+      document.getElementById('waterCount').textContent = waterCount;
+      document.getElementById('waterPct').textContent = pct + '%';
+      document.getElementById('waterBar').style.width = pct + '%';
+      document.getElementById('waterLiters').textContent = `حوالي ${liters} لتر من أصل ${goalLiters} لتر`;
+      localStorage.setItem('afiyati_wgoal', waterGoal);
+      localStorage.setItem('afiyati_wcount', waterCount);
+    }
+
+    document.getElementById('waterPlus').onclick = () => { waterCount++; renderWater(); };
+    document.getElementById('waterMinus').onclick = () => { waterCount = Math.max(0, waterCount - 1); renderWater(); };
+    document.getElementById('goalPlus').onclick = () => { waterGoal = Math.min(20, waterGoal + 1); renderWater(); };
+    document.getElementById('goalMinus').onclick = () => { waterGoal = Math.max(1, waterGoal - 1); renderWater(); };
+    document.getElementById('resetDayBtn').onclick = () => {
+      waterCount = 0;
+      supps = supps.map(s => ({ ...s, done: false }));
+      renderWater();
+      renderSupps();
+    };
+
+    // 2. BMI
+    function calcBMI() {
+      const w = parseFloat(document.getElementById('weightInput').value) || 70;
+      const h = (parseFloat(document.getElementById('heightInput').value) || 170) / 100;
+      const age = parseInt(document.getElementById('ageInput').value, 10) || 28;
+
+      const bmi = +(w / (h * h)).toFixed(1);
+      const minW = (18.5 * h * h).toFixed(1);
+      const maxW = (24.9 * h * h).toFixed(1);
+
+      let cat = 'وزن مثالي', color = 'var(--primary)', advice = 'رائع جداً! وزنك ضمن النطاق المثالي والصحي. حافظ على توازنك الغذائي ونشاطك البدني المعتاد.';
+      if (bmi < 18.5) { cat = 'نحافة'; color = 'var(--info)'; advice = 'وزنك أقل من المعدل الطبيعي. يُنصح بزيادة السعرات الصحية واستشارة مختص تغذية.'; }
+      else if (bmi >= 25 && bmi < 30) { cat = 'زيادة وزن'; color = 'var(--warn)'; advice = 'لديك زيادة طفيفة في الوزن. المشي اليومي وتقليل السكريات يساعدانك على الوصول للمثالي.'; }
+      else if (bmi >= 30) { cat = 'سمنة'; color = 'var(--danger)'; advice = 'مؤشر الكتلة مرتفع. خطة تدريجية مع طبيب أو أخصائي تغذية ستكون الأفضل.'; }
+
+      const pos = Math.max(2, Math.min(98, ((bmi - 14) / (38 - 14)) * 100));
+      document.getElementById('bmiValue').textContent = bmi;
+      document.getElementById('bmiValue').style.color = color;
+      document.getElementById('bmiCategory').textContent = cat;
+      document.getElementById('bmiMarker').style.right = pos + '%';
+      document.getElementById('idealRange').textContent = `${minW} - ${maxW} كجم`;
+      document.getElementById('ageGroup').textContent = age < 18 ? `قاصر (${age} سنة)` : `بالغ (${age} سنة)`;
+      document.getElementById('bmiAdvice').innerHTML = `<strong>💚 نصيحة صحية مخصصة لك:</strong><p style="margin:4px 0 0">${advice}</p>`;
+    }
+    document.getElementById('bmiForm').addEventListener('submit', e => { e.preventDefault(); calcBMI(); });
+
+    // 3. Calories (Preview + Camera + Mock/API hook)
+    let scanMode = 'camera';
+    const previewZone = document.getElementById('previewZone');
+    const analyzeBtn = document.getElementById('analyzeBtn');
+
+    document.getElementById('modeCamera').onclick = () => {
+      scanMode = 'camera';
+      document.getElementById('modeCamera').classList.add('active');
+      document.getElementById('modeLabel').classList.remove('active');
+      document.getElementById('scanTitle').textContent = '🍴 تصوير الوجبة مباشرة';
+    };
+    document.getElementById('modeLabel').onclick = () => {
+      scanMode = 'label';
+      document.getElementById('modeLabel').classList.add('active');
+      document.getElementById('modeCamera').classList.remove('active');
+      document.getElementById('scanTitle').textContent = '🏷 مسح الملصق الغذائي';
+    };
+
+    document.getElementById('mealFile').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      previewZone.innerHTML = `<img src="${url}" alt="معاينة الوجبة" />`;
+      analyzeBtn.disabled = false;
+    });
+
+    document.getElementById('openCamBtn').addEventListener('click', async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        previewZone.innerHTML = '<video id="camVideo" autoplay playsinline></video>';
+        document.getElementById('camVideo').srcObject = stream;
+        analyzeBtn.disabled = false;
+      } catch {
+        alert('تعذر الوصول إلى الكاميرا؛ يمكنك استخدام زر "رفع صورة وجبة".');
+      }
+    });
+
+    analyzeBtn.addEventListener('click', () => {
+      document.getElementById('calorieResult').innerHTML = `
+        <div style="text-align:right">
+          <div class="pill" style="margin-bottom:10px">${scanMode === 'camera' ? 'تقدير الوجبة' : 'تحليل الملصق'}</div>
+          <h4 style="margin:0 0 8px">نتيجة أولية تقديرية</h4>
+          <p style="color:var(--muted);font-size:14px">لتحليل الصور بدقة عالية، اربط هذا الزر بواجهة برمجية (API) للرؤية الحاسوبية.</p>
+          <div class="bmi-stats">
+            <div class="stat-box"><small>السعرات التقديرية</small><strong>~ 520 kcal</strong></div>
+            <div class="stat-box"><small>البروتين</small><strong>32 g</strong></div>
+          </div>
+        </div>
+      `;
+    });
+
+    // 4. Smoking
+    const quitSteps = [
+      { w: 'الأسبوع الأول', title: 'تأخير أول سيجارة', desc: 'أخّر أول سيجارة في الصباح لمدة ساعة، وتخلّص من التدخين داخل المنزل.' },
+      { w: 'الأسبوع الثاني', title: 'تقليل العدد بنسبة 25%', desc: 'استبدل سجائر ما بعد القهوة بكوب ماء أو مشي قصير لمدة 5 دقائق.' },
+      { w: 'الأسبوع الثالث', title: 'تقليل العدد للنصف', desc: 'لا تشترِ علبة كاملة؛ اجعل السجائر غير متاحة في متناول يدك دائماً.' },
+      { w: 'الأسبوع الرابع', title: 'التوقف الكامل والانطلاق', desc: 'اختر يومك الأول بدون نيكوتين وتخلّص من جميع الولاعات ومنافض السجائر.' },
+    ];
+    let quitDone = JSON.parse(localStorage.getItem('afiyati_quit') || '[false,false,false,false]');
+
+    function renderQuitPlan() {
+      const box = document.getElementById('quitPlan');
+      box.innerHTML = '';
+      quitSteps.forEach((s, i) => {
+        const div = document.createElement('div');
+        div.className = 'week-item' + (quitDone[i] ? ' done' : '');
+        div.innerHTML = `
+          <input type="checkbox" ${quitDone[i] ? 'checked' : ''} onchange="toggleQuit(${i})" style="width:20px;height:20px;margin-top:4px" />
+          <div>
+            <span class="week-badge">${s.w}</span>
+            <strong style="margin-right:6px">${s.title}</strong>
+            <div style="color:var(--muted);font-size:13px;margin-top:4px">${s.desc}</div>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+      const pct = Math.round((quitDone.filter(Boolean).length / quitSteps.length) * 100);
+      document.getElementById('quitPct').textContent = pct + '% مكتمل';
+      localStorage.setItem('afiyati_quit', JSON.stringify(quitDone));
+    }
+
+    window.toggleQuit = i => { quitDone[i] = !quitDone[i]; renderQuitPlan(); };
+
+    function calcSavings() {
+      const cigs = Math.max(0, parseFloat(document.getElementById('cigsPerDay').value) || 0);
+      const price = Math.max(0, parseFloat(document.getElementById('packPrice').value) || 0);
+      const curr = document.getElementById('currency').value;
+      const daily = (cigs / 20) * price;
+      const monthly = Math.round(daily * 30);
+      const yearly = Math.round(daily * 365);
+      document.getElementById('monthlySave').textContent = `${monthly} ${curr}`;
+      document.getElementById('yearlySave').textContent = `${yearly} ${curr}`;
+    }
+
+    ['cigsPerDay', 'packPrice', 'currency'].forEach(id => {
+      document.getElementById(id).addEventListener('input', calcSavings);
+      document.getElementById(id).addEventListener('change', calcSavings);
+    });
+
+    // Init
+    renderSupps();
+    renderWater();
+    calcBMI();
+    renderQuitPlan();
+    calcSavings();
+  </script>
+</body>
+</html>
